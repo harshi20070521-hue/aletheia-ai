@@ -5,27 +5,6 @@
 
 Aletheia is a full-stack autonomous scientific research system that transforms a natural-language research question into a transparent, citation-verified scientific workspace. Rather than generating unsupported answers in a single prompt, Aletheia plans literature queries, retrieves real peer-reviewed records from academic databases (**arXiv, OpenAlex, Semantic Scholar, Crossref**), deduplicates and ranks retrieved papers, extracts verifiable evidence excerpts, isolates methodological contradictions and research gaps, generates falsifiable hypotheses with experimental protocols, audits every citation programmatically, and traces every claim back to its source record.
 
----
-
-## Agent Stack 48 Architecture (`Reason → Connect → Act → Prove`)
-
-```mermaid
-flowchart LR
-    User["Researcher Question"] --> Validate["Input Validation & Config"]
-    Validate --> Reason["REASON: Gemini Research Planner<br/>(Objective, Concepts, Subquestions, Queries)"]
-    Reason --> Connect["CONNECT: Live Academic Tools<br/>(arXiv Atom, OpenAlex, Semantic Scholar, Crossref)"]
-    Connect --> Normalize["Deduplication & Multi-Factor Ranking"]
-    Normalize --> Sufficiency{"Bounded Sufficiency<br/>(<4 unique papers?)"}
-    Sufficiency -->|Yes (max 1 extra query)| Connect
-    Sufficiency -->|No / Sufficient| Act["ACT: Grounded Evidence Synthesis<br/>(Extractions, Comparisons, Gaps, Falsifiable Hypotheses)"]
-    Act --> Prove["PROVE: Programmatic Citation Audit<br/>(ID/DOI/arXiv/URL Checks + Crossref Cross-Check)"]
-    Prove --> Graph["Deterministic Knowledge Graph & Report"]
-    Graph --> Store["Persistent JSON Store + SSE Stream"]
-    Store --> UI["8-View Scientific Observatory Workspace"]
-```
-
----
-
 ## Autonomous Agent Lifecycle
 
 ```mermaid
