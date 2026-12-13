@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aletheia — Research Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8db88375119248de===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B794F4',
+        'on-primary': '#14121F',
+        'secondary': '#E5C49A',
+        'on-secondary': '#14121F',
+        'tertiary': '#9D65F5',
+        'on-tertiary': '#0C0B13',
+        'surface': '#0C0B13',
+        'on-surface': '#F0E4D5',
+        'surface-secondary': '#14121F',
+        'on-surface-secondary': '#F0E4D5',
+        'surface-glass': '#1C192B',
+        'on-surface-glass': '#F0E4D5',
+        'deep-violet': '#302541',
+        'on-deep-violet': '#F0E4D5',
+        'on-surface-muted': '#B8B3C5',
+        'outline': '#393047',
+        'success': '#7EC4A7',
+        'on-success': '#0C0B13',
+        'warning': '#E5C49A',
+        'on-warning': '#14121F',
+        'error': '#E07A86',
+        'on-error': '#14121F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'wordmark': ['"Cormorant Garamond"', 'sans-serif'],
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'wordmark': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'wordmark-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['38px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Inter:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .glass-panel {
+      box-shadow: inset 0 1px 0 rgba(240, 228, 213, 0.10), 0 16px 40px rgba(12, 11, 19, 0.65);
+    }
+    .brain-blend {
+      -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 62%, transparent 100%);
+      mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 62%, transparent 100%);
+    }
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(157, 101, 245, 0.55); }
+      50% { box-shadow: 0 0 14px 4px rgba(157, 101, 245, 0.65); }
+    }
+    .agent-active-ring { animation: gentlePulse 2.4s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary/30 selection:text-on-surface">
+  <div class="min-h-screen flex flex-col lg:flex-row bg-surface">
+
+    <!-- Persistent Left Sidebar (21% Desktop Width) -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:flex-col lg:w-[21%] lg:min-w-[300px] lg:max-w-[340px] lg:shrink-0 min-h-screen relative border-r border-outline/80 bg-surface-secondary overflow-hidden z-30">
+      <!-- Realistic Classical Library & Golden Armillary Sphere Background -->
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcOAallDZyXSVOuSVzvN-g1rhi-k_MfTdCz6AGNi1tfSWZIQmcvlfiC_vOXp7vFbBF7xy2qKmz7xFBiWTgRWq_UXHSFb12SfU6z7yAXlUCU-0nEmKNQFzkMuVpZCGKSkWmCeFPtN4NySAc1mjJW8ygB5bxOvPs8rmGLprpbpkk6bIPriKDiSBhwusxzdTH-z-QZdFwgfpaPc5mtgRaNrvqF6KJpIITeLBCYNZdSxfm4OZPlBc12I-yB6rpQGQ" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-left-bottom pointer-events-none" data-stitch-original-src="45d54cf4c4f8f7e2===../../images/ref_sidebar_library.jpg">
+      <!-- Subdued horizontal scrim so left bookshelves & bottom-left armillary sphere stay luminous while nav labels stay crisp -->
+      <div class="absolute inset-0 bg-gradient-to-r from-surface/10 via-surface/55 to-surface/85 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-surface/65 via-surface/30 to-transparent pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col flex-1 py-7 justify-between">
+        <!-- Top Brand Wordmark + Navigation -->
+        <div class="flex flex-col gap-7">
+          <a href="../research-dashboard/ResearchDashboard.html" class="flex flex-col items-center text-center px-6 group focus-visible:outline-none">
+            <svg class="w-24 h-8 text-secondary mb-0.5" viewBox="0 0 120 36" fill="none" aria-hidden="true">
+              <path d="M16 30C34 10 74 6 104 20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+              <path d="M84 4L86.2 10.2L92.5 12.5L86.2 14.8L84 21L81.8 14.8L75.5 12.5L81.8 10.2L84 4Z" fill="currentColor"></path>
+            </svg>
+            <span class="font-wordmark text-wordmark-mobile lg:text-wordmark text-secondary tracking-tight">Aletheia</span>
+            <span class="font-body text-body-md text-on-surface/90 leading-snug mt-1">
+              Research Agent for<br>AGI &amp; Beyond
+            </span>
+          </a>
+
+          <!-- Primary Navigation -->
+          <nav aria-label="Primary navigation" class="flex flex-col gap-1">
+            <a href="../research-dashboard/ResearchDashboard.html" aria-current="page" class="flex items-center justify-between gap-3 pl-9 pr-5 py-3 bg-gradient-to-r from-deep-violet/90 via-tertiary/30 to-primary/25 border-y border-primary/45 border-r-2 border-r-on-surface/90 text-on-surface shadow-lg shadow-tertiary/20 backdrop-blur-md">
+              <span class="flex items-center gap-3.5">
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">search</span>
+                <span class="font-label text-title-lg font-medium">Research</span>
+              </span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface/90" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="../knowledge-graph/KnowledgeGraph.html" class="flex items-center gap-3.5 pl-9 pr-5 py-2.5 text-on-surface/80 hover:text-on-surface hover:bg-surface-glass/45 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+              <span class="font-label text-title-lg font-normal">Knowledge Graph</span>
+            </a>
+
+            <a href="../compare-studies/CompareStudies.html" class="flex items-center gap-3.5 pl-9 pr-5 py-2.5 text-on-surface/80 hover:text-on-surface hover:bg-surface-glass/45 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">compare_arrows</span>
+              <span class="font-label text-title-lg font-normal">Compare Studies</span>
+            </a>
+
+            <a href="../research-gaps/ResearchGaps.html" class="flex items-center gap-3.5 pl-9 pr-5 py-2.5 text-on-surface/80 hover:text-on-surface hover:bg-surface-glass/45 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">troubleshoot</span>
+              <span class="font-label text-title-lg font-normal">Research Gaps</span>
+            </a>
+
+            <a href="../hypotheses/Hypotheses.html" class="flex items-center gap-3.5 pl-9 pr-5 py-2.5 text-on-surface/80 hover:text-on-surface hover:bg-surface-glass/45 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lightbulb</span>
+              <span class="font-label text-title-lg font-normal">Hypotheses</span>
+            </a>
+
+            <a href="../my-library/MyLibrary.html" class="flex items-center gap-3.5 pl-9 pr-5 py-2.5 text-on-surface/80 hover:text-on-surface hover:bg-surface-glass/45 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_library</span>
+              <span class="font-label text-title-lg font-normal">My Library</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Bottom Settings (Positioned to preserve visibility of armillary sphere & stacked books) -->
+        <div class="mt-auto pb-12 pl-24 pr-5">
+          <a href="../settings/Settings.html" class="inline-flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface/85 hover:text-on-surface hover:bg-surface-glass/55 backdrop-blur-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span class="font-label text-title-lg font-normal">Settings</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Area (79% Desktop Width) -->
+    <main class="flex-1 min-w-0 relative min-h-screen overflow-x-hidden">
+      <!-- Cinematic Earth From Space & Bottom-Right Library Background -->
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBoW1Z1rl7lAfc2UieOyGi6ClQ_LDu9heCoO5175m72xilSGQAhQHox5Rcd1-xehTiXRueO_VbefDKKj5y7stkbuTyHdr2spYLmgA5IVHWAx8dc0cXz5K4YL0AsQ2a2DbPPQUSwKevtebqkKwtZ5W-BvtLd5QdSnK9fJEV7AJTfg_U4L5ZGsPVhrDa2jpH48vF7wTYQ0jPxPiz9nYnNACCrttGlN_KqPPR0NyxiT4JK9y0RX6EIN8REbizZWw" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-right-top pointer-events-none" data-stitch-original-src="465946b691c2e37f===../../images/ref_earth_space_bg.jpg">
+      <div class="absolute inset-0 bg-gradient-to-b from-surface/15 via-surface/35 to-surface/65 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-surface/55 via-transparent to-transparent pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-6 flex flex-col gap-5">
+        <!-- Top Header Row -->
+        <header class="flex items-start justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="lg:hidden mt-1 inline-flex items-center justify-center w-10 h-10 rounded-lg border border-outline bg-surface-glass/80 text-on-surface">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div>
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">Ask. Explore. Discover.</h1>
+              <p class="font-body text-body-lg text-on-surface max-w-xl mt-1 text-pretty">
+                An autonomous research agent to explore, analyze and advance research in Artificial General Intelligence (AGI).
+              </p>
+            </div>
+          </div>
+
+          <!-- Top-Right Notification & Profile Avatar -->
+          <div class="flex items-center gap-3 shrink-0 pt-1">
+            <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-primary/25 bg-surface-glass/55 backdrop-blur-md text-on-surface/85 hover:text-on-surface hover:border-primary/55 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            </button>
+            <a href="../settings/Settings.html" aria-label="User profile" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-primary/40 bg-deep-violet/85 text-on-surface font-title text-title-md hover:border-secondary transition-colors">
+              <span>H</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- Wide Research Input Card -->
+        <section aria-label="Research query" class="glass-panel rounded-xl border border-primary/25 bg-surface-glass/55 backdrop-blur-xl p-4 lg:p-5">
+          <form id="research-query-form" class="flex items-center gap-3 rounded-full border border-primary/30 bg-surface-secondary/70 px-5 py-2.5 focus-within:border-primary/80 focus-within:ring-1 focus-within:ring-primary/50 transition-colors">
+            <span class="material-symbols-outlined text-[22px] text-on-surface/80 shrink-0" aria-hidden="true">science</span>
+            <input id="research-question-input" type="text" value="What are the major challenges in achieving AGI?" aria-label="Research question" class="w-full bg-transparent border-0 text-body-lg text-on-surface placeholder:text-on-surface-muted/60 focus:ring-0 focus:outline-none p-0">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="submit" aria-label="Submit research question" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-primary hover:bg-primary/15 shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">send</span>
+            </button>
+          </form>
+
+          <!-- Four Compact Pill Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2.5 mt-3.5">
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-surface-secondary/65 text-on-surface px-4 py-1.5 backdrop-blur-md transition-colors duration-state-change hover:border-primary/65 hover:bg-deep-violet/70">
+              <span class="material-symbols-outlined text-[17px] text-secondary" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Papers</span>
+            </button>
+            <a href="../compare-studies/CompareStudies.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-surface-secondary/65 text-on-surface px-4 py-1.5 backdrop-blur-md transition-colors duration-state-change hover:border-primary/65 hover:bg-deep-violet/70">
+              <span class="material-symbols-outlined text-[17px] text-primary" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Compare Findings</span>
+            </a>
+            <a href="../research-gaps/ResearchGaps.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-surface-secondary/65 text-on-surface px-4 py-1.5 backdrop-blur-md transition-colors duration-state-change hover:border-primary/65 hover:bg-deep-violet/70">
+              <span class="material-symbols-outlined text-[17px] text-primary" aria-hidden="true">track_changes</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Find Gaps</span>
+            </a>
+            <a href="../hypotheses/Hypotheses.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-surface-secondary/65 text-on-surface px-4 py-1.5 backdrop-blur-md transition-colors duration-state-change hover:border-secondary/65 hover:bg-deep-violet/70">
+              <span class="material-symbols-outlined text-[17px] text-secondary" aria-hidden="true">lightbulb</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Suggest Next Steps</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Middle Split Grid: Aletheia Agent Centerpiece (7 cols) + Snapshot & Insights (5 cols) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+          <!-- Aletheia Agent Card (Visual Centerpiece) -->
+          <section aria-label="Aletheia Agent activity" class="xl:col-span-7 glass-panel rounded-xl border border-primary/25 bg-surface-glass/55 backdrop-blur-xl p-6 flex flex-col justify-between gap-4 overflow-hidden">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[26px] text-primary" aria-hidden="true">neurology</span>
+              <h2 class="font-headline text-headline-lg text-on-surface">Aletheia Agent</h2>
+              <span class="font-body text-body-md text-on-surface-muted ml-1">Running Research</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center flex-1">
+              <!-- Left Half: Evenly Spaced Vertical Progress Tracker -->
+              <div class="md:col-span-5 relative py-2">
+                <div class="absolute left-3 top-6 bottom-6 w-px bg-primary/30" aria-hidden="true"></div>
+                <ol class="relative flex flex-col justify-between gap-6">
+                  <li class="flex items-center gap-3.5">
+                    <span class="relative z-10 w-6 h-6 rounded-full bg-primary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[15px] text-on-primary font-bold" aria-hidden="true">check</span>
+                    </span>
+                    <span class="font-body text-body-md text-on-surface">Understanding the question</span>
+                  </li>
+                  <li class="flex items-center gap-3.5">
+                    <span class="relative z-10 w-6 h-6 rounded-full bg-primary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[15px] text-on-primary font-bold" aria-hidden="true">check</span>
+                    </span>
+                    <span class="font-body text-body-md text-on-surface">Finding relevant research papers</span>
+                  </li>
+                  <li class="flex items-center gap-3.5">
+                    <span class="relative z-10 w-6 h-6 rounded-full bg-primary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[15px] text-on-primary font-bold" aria-hidden="true">check</span>
+                    </span>
+                    <span class="font-body text-body-md text-on-surface">Analyzing and comparing findings</span>
+                  </li>
+                  <li class="flex items-center gap-3.5">
+                    <span class="relative z-10 w-6 h-6 rounded-full bg-surface-secondary border-2 border-primary flex items-center justify-center shrink-0 agent-active-ring">
+                      <span class="w-2 h-2 rounded-full bg-on-surface"></span>
+                    </span>
+                    <span class="font-body text-body-md text-on-surface font-medium">Identifying research gaps</span>
+                  </li>
+                  <li class="flex items-center gap-3.5">
+                    <span class="relative z-10 w-6 h-6 rounded-full bg-surface-secondary border border-outline shrink-0"></span>
+                    <span class="font-body text-body-md text-on-surface-muted">Generating a research report</span>
+                  </li>
+                </ol>
+              </div>
+
+              <!-- Right Half: Large Luminous 3D Neural Brain with Golden Orbital Rings & Purple Platform -->
+              <div class="md:col-span-7 relative flex items-center justify-center">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDO79zDpLwLF_JuFNZdO9OurFRcv6mXzqn-93AjhulCkEBiWobRFF2px7ELEi2rb1yHVDQlOQeoLLxkE3fi3YovHTUiRx0-gk-ClgMQADBoyFb-KSFV3fAvWle5Vq-WG60uytwEeg1ExSEE1I6ZdOmKNSbhd_9ZWS8kuh6PRyx6MVsgHDuHLEjek2ZyUSPIbhTGS6uQrpdbSLHZ-mFk_z_7jYQSdCa3X-0Y-p0CNlbyNnEn5I7a_tUWa3984lU" alt="Three-dimensional neural brain visualization with violet and champagne-gold connections and orbital rings" class="w-full h-80 lg:h-96 object-contain mix-blend-lighten brain-blend scale-105" data-stitch-original-src="20dd05a1069a3dd3===../../images/ref_neural_brain_3d.jpg">
+              </div>
+            </div>
+          </section>
+
+          <!-- Right Column: Research Snapshot + Key Insights -->
+          <div class="xl:col-span-5 flex flex-col gap-5">
+            <!-- Research Snapshot -->
+            <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-panel rounded-xl border border-primary/25 bg-surface-glass/55 backdrop-blur-xl p-5">
+              <div class="flex items-center gap-2.5 mb-4">
+                <span class="material-symbols-outlined text-[22px] text-secondary" aria-hidden="true">architecture</span>
+                <h2 class="font-headline text-headline-lg text-on-surface">Research Snapshot</h2>
+              </div>
+              <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[24px] text-primary mt-1 shrink-0" aria-hidden="true">description</span>
+                  <div>
+                    <span class="block font-display text-display-md text-on-surface tabular-nums leading-none">42</span>
+                    <span class="block font-body text-body-sm text-on-surface-muted mt-1">Papers Analyzed</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[24px] text-primary mt-1 shrink-0" aria-hidden="true">layers</span>
+                  <div>
+                    <span class="block font-display text-display-md text-on-surface tabular-nums leading-none">8</span>
+                    <span class="block font-body text-body-sm text-on-surface-muted mt-1">Key Themes</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[24px] text-primary mt-1 shrink-0" aria-hidden="true">hub</span>
+                  <div>
+                    <span class="block font-display text-display-md text-on-surface tabular-nums leading-none">5</span>
+                    <span class="block font-body text-body-sm text-on-surface-muted mt-1">Research Gaps</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[24px] text-secondary mt-1 shrink-0" aria-hidden="true">lightbulb</span>
+                  <div>
+                    <span class="block font-display text-display-md text-on-surface tabular-nums leading-none">3</span>
+                    <span class="block font-body text-body-sm text-on-surface-muted mt-1">New Hypotheses</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Key Insights -->
+            <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-panel rounded-xl border border-primary/25 bg-surface-glass/55 backdrop-blur-xl p-5 flex-1">
+              <div class="flex items-center gap-2.5 mb-3.5">
+                <span class="material-symbols-outlined text-[22px] text-secondary" aria-hidden="true">track_changes</span>
+                <h2 class="font-headline text-headline-lg text-on-surface">Key Insights</h2>
+              </div>
+              <ul class="flex flex-col gap-2.5">
+                <li class="flex items-center gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-on-surface/80 shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-md text-on-surface/90">Lack of robust, generalizable reasoning.</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-on-surface/80 shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-md text-on-surface/90">Limited long-term memory and adaptation.</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-on-surface/80 shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-md text-on-surface/90">Insufficient world modeling and grounding.</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-on-surface/80 shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-md text-on-surface/90">Alignment and safety remain open challenges.</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <!-- Bottom Wide Research Report Card -->
+        <section aria-label="Research Report" class="glass-panel rounded-xl border border-primary/25 bg-surface-glass/55 backdrop-blur-xl p-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-[26px] text-secondary mt-0.5 shrink-0" aria-hidden="true">description</span>
+              <div>
+                <h2 class="font-headline text-headline-lg text-on-surface leading-tight">Research Report</h2>
+                <p class="font-body text-body-md text-on-surface/85 mt-0.5">AGI: Current Progress, Challenges and Future Research Directions</p>
+              </div>
+            </div>
+            <a href="../full-research-report/FullResearchReport.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full border border-secondary/75 bg-surface-secondary/70 text-on-surface px-5 py-2 shrink-0 transition-colors duration-state-change hover:bg-secondary/15 hover:border-secondary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">View Full Report</span>
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+
+          <!-- Horizontal Tab Bar -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Research report sections" class="grid grid-cols-2 sm:grid-cols-5 items-center rounded-lg border border-outline/80 bg-surface-secondary/60 p-1 gap-1">
+              <button role="tab" id="tab-summary" aria-selected="true" aria-controls="panel-summary" tabindex="0" class="report-tab flex items-center justify-center gap-2 rounded-sm bg-deep-violet/90 border border-primary/50 px-4 py-2.5 text-on-surface shadow-sm shadow-tertiary/20 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">description</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Summary</span>
+              </button>
+              <button role="tab" id="tab-findings" aria-selected="false" aria-controls="panel-findings" tabindex="-1" class="report-tab flex items-center justify-center gap-2 rounded-sm border border-transparent px-4 py-2.5 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Findings</span>
+              </button>
+              <button role="tab" id="tab-gaps" aria-selected="false" aria-controls="panel-gaps" tabindex="-1" class="report-tab flex items-center justify-center gap-2 rounded-sm border border-transparent px-4 py-2.5 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">layers</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Research Gaps</span>
+              </button>
+              <button role="tab" id="tab-hypotheses" aria-selected="false" aria-controls="panel-hypotheses" tabindex="-1" class="report-tab flex items-center justify-center gap-2 rounded-sm border border-transparent px-4 py-2.5 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lightbulb</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Hypotheses</span>
+              </button>
+              <button role="tab" id="tab-citations" aria-selected="false" aria-controls="panel-citations" tabindex="-1" class="report-tab flex items-center justify-center gap-2 rounded-sm border border-transparent px-4 py-2.5 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_quote</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Citations (42)</span>
+              </button>
+            </div>
+
+            <div role="tabpanel" id="panel-summary" aria-labelledby="tab-summary" class="report-panel mt-3.5 text-body-md text-on-surface-muted">
+              <p class="max-w-5xl text-pretty">
+                Synthesizing 42 peer-reviewed studies across reasoning, continual memory, world modeling, and scalable oversight reveals that pure autoregressive scaling must be paired with causal latent verification and persistent episodic consolidation.
+              </p>
+            </div>
+            <div role="tabpanel" id="panel-findings" aria-labelledby="tab-findings" hidden class="report-panel mt-3.5 text-body-md text-on-surface-muted">
+              <p class="max-w-5xl">Test-time program synthesis triples compositional accuracy on ARC-AGI-2, while latent JEPA predictors outperform pixel reconstruction by 3.2x on physical occlusion.</p>
+            </div>
+            <div role="tabpanel" id="panel-gaps" aria-labelledby="tab-gaps" hidden class="report-panel mt-3.5 text-body-md text-on-surface-muted">
+              <p class="max-w-5xl">Five high-leverage gaps isolated, led by the absence of contamination-free procedural benchmarks and verifiable multi-step oversight.</p>
+            </div>
+            <div role="tabpanel" id="panel-hypotheses" aria-labelledby="tab-hypotheses" hidden class="report-panel mt-3.5 text-body-md text-on-surface-muted">
+              <p class="max-w-5xl">Three falsifiable proposals generated: latent world-state verification, sleep-phase replay distillation, and formal proof-checked interpretability.</p>
+            </div>
+            <div role="tabpanel" id="panel-citations" aria-labelledby="tab-citations" hidden class="report-panel mt-3.5 font-mono text-mono-sm text-on-surface-muted">
+              <p>[1] Chollet et al. (2025) · [2] LeCun (2024) · [3] Bengio et al. (2025) · [4] Irving &amp; Christiano (2025)</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden flex">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-surface/80 backdrop-blur-sm"></div>
+    <div class="relative w-72 max-w-[82vw] min-h-screen bg-surface-secondary border-r border-outline p-6 flex flex-col gap-6 z-10">
+      <div class="flex items-center justify-between">
+        <span class="font-display text-headline-lg text-secondary">Aletheia</span>
+        <button id="mobile-close-btn" type="button" aria-label="Close navigation" class="w-9 h-9 rounded-lg border border-outline flex items-center justify-center text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-1.5 flex-1">
+        <a href="../research-dashboard/ResearchDashboard.html" class="px-4 py-2.5 rounded-lg bg-deep-violet text-on-surface font-label text-label-lg">Research</a>
+        <a href="../knowledge-graph/KnowledgeGraph.html" class="px-4 py-2.5 rounded-lg text-on-surface-muted font-label text-label-lg">Knowledge Graph</a>
+        <a href="../compare-studies/CompareStudies.html" class="px-4 py-2.5 rounded-lg text-on-surface-muted font-label text-label-lg">Compare Studies</a>
+        <a href="../research-gaps/ResearchGaps.html" class="px-4 py-2.5 rounded-lg text-on-surface-muted font-label text-label-lg">Research Gaps</a>
+        <a href="../hypotheses/Hypotheses.html" class="px-4 py-2.5 rounded-lg text-on-surface-muted font-label text-label-lg">Hypotheses</a>
+        <a href="../my-library/MyLibrary.html" class="px-4 py-2.5 rounded-lg text-on-surface-muted font-label text-label-lg">My Library</a>
+        <a href="../settings/Settings.html" class="mt-auto px-4 py-2.5 rounded-lg text-on-surface-muted font-label text-label-lg border-t border-outline pt-4">Settings</a>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.report-tab');
+    const panels = document.querySelectorAll('.report-panel');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.setAttribute('tabindex', '-1');
+          t.classList.remove('bg-deep-violet/90', 'border-primary/50', 'text-on-surface', 'shadow-sm', 'shadow-tertiary/20');
+          t.classList.add('border-transparent', 'text-on-surface-muted');
+        });
+        panels.forEach(p => p.setAttribute('hidden', ''));
+        tab.setAttribute('aria-selected', 'true');
+        tab.setAttribute('tabindex', '0');
+        tab.classList.add('bg-deep-violet/90', 'border-primary/50', 'text-on-surface', 'shadow-sm', 'shadow-tertiary/20');
+        tab.classList.remove('border-transparent', 'text-on-surface-muted');
+        const target = document.getElementById(tab.getAttribute('aria-controls'));
+        if (target) target.removeAttribute('hidden');
+      });
+    });
+
+    const drawer = document.getElementById('mobile-drawer');
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', () => drawer.removeAttribute('hidden'));
+    document.getElementById('mobile-close-btn')?.addEventListener('click', () => drawer.setAttribute('hidden', ''));
+    document.getElementById('mobile-drawer-backdrop')?.addEventListener('click', () => drawer.setAttribute('hidden', ''));
+  </script>
+
+
+</body></html>

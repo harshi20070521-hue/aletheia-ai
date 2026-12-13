@@ -1,0 +1,6 @@
+{
+  "name": "Aletheia — Research Agent for AGI & Beyond",
+  "description": "An autonomous scientific research workspace to explore, analyze, compare studies, map knowledge constellations, surface research gaps, and synthesize falsifiable hypotheses in AGI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

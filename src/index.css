@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #B794F4;
+  --color-on-primary: #14121F;
+  --color-secondary: #E5C49A;
+  --color-on-secondary: #14121F;
+  --color-tertiary: #9D65F5;
+  --color-on-tertiary: #0C0B13;
+  --color-surface: #0C0B13;
+  --color-on-surface: #F0E4D5;
+  --color-surface-secondary: #14121F;
+  --color-on-surface-secondary: #F0E4D5;
+  --color-surface-glass: #1C192B;
+  --color-on-surface-glass: #F0E4D5;
+  --color-deep-violet: #302541;
+  --color-on-deep-violet: #F0E4D5;
+  --color-on-surface-muted: #B8B3C5;
+  --color-outline: #393047;
+  --color-success: #7EC4A7;
+  --color-on-success: #0C0B13;
+  --color-warning: #E5C49A;
+  --color-on-warning: #14121F;
+  --color-error: #E07A86;
+  --color-on-error: #14121F;
+
+  --font-wordmark: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-headline: "Cormorant Garamond", Georgia, serif;
+  --font-title: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #0C0B13;
+    color: #F0E4D5;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+}
+
+.glass-panel {
+  box-shadow: inset 0 1px 0 rgba(240, 228, 213, 0.10), 0 16px 40px rgba(12, 11, 19, 0.65);
+}
+
+.brain-blend {
+  -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 62%, transparent 100%);
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(157, 101, 245, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 14px 4px rgba(157, 101, 245, 0.65);
+  }
+}
+
+.agent-active-ring {
+  animation: gentlePulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-active-ring {
+    animation: none;
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.high-legibility-serif .reading-prose {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.1875rem;
+  line-height: 1.72;
+}
+
+/* Cosmic Observatory Public Website Harmonization */
+.aletheia-gold-cta {
+  background: linear-gradient(135deg, #F8E2B8 0%, #E7BE7F 52%, #D4A35E 100%);
+  color: #160D24;
+  box-shadow: 0 8px 26px rgba(212, 163, 94, 0.28), inset 0 1px 0 rgba(255, 250, 238, 0.65);
+}
+
+.aletheia-gold-cta:hover {
+  background: linear-gradient(135deg, #FFF0D2 0%, #F0CA8E 52%, #DDA963 100%);
+  box-shadow: 0 10px 30px rgba(243, 214, 160, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.aletheia-purple-cta {
+  background: linear-gradient(90deg, #6D44D8 0%, #8B5CF6 50%, #A78BFA 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 28px rgba(139, 92, 246, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.aletheia-purple-cta:hover {
+  background: linear-gradient(90deg, #7C52E8 0%, #996DFF 50%, #B79CFF 100%);
+  box-shadow: 0 10px 32px rgba(157, 101, 245, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.aletheia-glass-card {
+  background: linear-gradient(180deg, rgba(28, 16, 48, 0.72) 0%, rgba(16, 10, 28, 0.86) 100%);
+  box-shadow: inset 0 1px 0 rgba(243, 214, 160, 0.14), 0 18px 42px rgba(7, 4, 14, 0.68);
+}
+
+.aletheia-hero-title {
+  background: linear-gradient(180deg, #FFF7E8 0%, #F3D6A0 58%, #CFA063 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+

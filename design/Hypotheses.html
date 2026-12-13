@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aletheia — Hypotheses</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8db88375119248de===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B794F4',
+        'on-primary': '#14121F',
+        'secondary': '#E5C49A',
+        'on-secondary': '#14121F',
+        'tertiary': '#9D65F5',
+        'on-tertiary': '#0C0B13',
+        'surface': '#0C0B13',
+        'on-surface': '#F0E4D5',
+        'surface-secondary': '#14121F',
+        'on-surface-secondary': '#F0E4D5',
+        'surface-glass': '#1C192B',
+        'on-surface-glass': '#F0E4D5',
+        'deep-violet': '#302541',
+        'on-deep-violet': '#F0E4D5',
+        'on-surface-muted': '#B8B3C5',
+        'outline': '#393047',
+        'success': '#7EC4A7',
+        'on-success': '#0C0B13',
+        'warning': '#E5C49A',
+        'on-warning': '#14121F',
+        'error': '#E07A86',
+        'on-error': '#14121F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'wordmark': ['"Cormorant Garamond"', 'sans-serif'],
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'wordmark': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'wordmark-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['38px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Inter:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary/30 selection:text-on-surface">
+  <div class="min-h-screen flex flex-col lg:flex-row bg-surface">
+
+    <!-- Persistent Left Sidebar (21% Desktop Width) -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:flex-col lg:w-[21%] lg:min-w-[300px] lg:max-w-[340px] lg:shrink-0 min-h-screen relative border-r border-outline/80 bg-surface-secondary overflow-hidden z-30">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcOAallDZyXSVOuSVzvN-g1rhi-k_MfTdCz6AGNi1tfSWZIQmcvlfiC_vOXp7vFbBF7xy2qKmz7xFBiWTgRWq_UXHSFb12SfU6z7yAXlUCU-0nEmKNQFzkMuVpZCGKSkWmCeFPtN4NySAc1mjJW8ygB5bxOvPs8rmGLprpbpkk6bIPriKDiSBhwusxzdTH-z-QZdFwgfpaPc5mtgRaNrvqF6KJpIITeLBCYNZdSxfm4OZPlBc12I-yB6rpQGQ" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-left-bottom pointer-events-none" data-stitch-original-src="45d54cf4c4f8f7e2===../../images/ref_sidebar_library.jpg">
+      <div class="absolute inset-0 bg-gradient-to-r from-surface/10 via-surface/55 to-surface/85 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-surface/65 via-surface/30 to-transparent pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col flex-1 py-7 justify-between">
+        <div class="flex flex-col gap-7">
+          <a href="../research-dashboard/ResearchDashboard.html" class="flex flex-col items-center text-center px-6 group focus-visible:outline-none">
+            <svg class="w-24 h-8 text-secondary mb-0.5" viewBox="0 0 120 36" fill="none" aria-hidden="true">
+              <path d="M16 30C34 10 74 6 104 20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+              <path d="M84 4L86.2 10.2L92.5 12.5L86.2 14.8L84 21L81.8 14.8L75.5 12.5L81.8 10.2L84 4Z" fill="currentColor"></path>
+            </svg>
+            <span class="font-wordmark text-wordmark-mobile lg:text-wordmark text-secondary tracking-tight">Aletheia</span>
+            <span class="font-body text-body-md text-on-surface/90 leading-snug mt-1">
+              Research Agent for<br>AGI &amp; Beyond
+            </span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="flex flex-col gap-1">
+            <a href="../research-dashboard/ResearchDashboard.html" class="flex items-center gap-3.5 pl-9 pr-5 py-2.5 text-on-surface/80 hover:text-on-surface hover:bg-surface-glass/45 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+              <span class="font-label text-title-lg font-normal">Research</span>
+            </a>
+
+            <a href="../knowledge-graph/KnowledgeGraph.html" class="flex items-center gap-3.5 pl-9 pr-5 py-2.5 text-on-surface/80 hover:text-on-surface hover:bg-surface-glass/45 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+              <span class="font-label text-title-lg font-normal">Knowledge Graph</span>
+            </a>
+
+            <a href="../compare-studies/CompareStudies.html" class="flex items-center gap-3.5 pl-9 pr-5 py-2.5 text-on-surface/80 hover:text-on-surface hover:bg-surface-glass/45 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">compare_arrows</span>
+              <span class="font-label text-title-lg font-normal">Compare Studies</span>
+            </a>
+
+            <a href="../research-gaps/ResearchGaps.html" class="flex items-center gap-3.5 pl-9 pr-5 py-2.5 text-on-surface/80 hover:text-on-surface hover:bg-surface-glass/45 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">troubleshoot</span>
+              <span class="font-label text-title-lg font-normal">Research Gaps</span>
+            </a>
+
+            <a href="../hypotheses/Hypotheses.html" aria-current="page" class="flex items-center justify-between gap-3 pl-9 pr-5 py-3 bg-gradient-to-r from-deep-violet/90 via-tertiary/30 to-primary/25 border-y border-primary/45 border-r-2 border-r-on-surface/90 text-on-surface shadow-lg shadow-tertiary/20 backdrop-blur-md">
+              <span class="flex items-center gap-3.5">
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">lightbulb</span>
+                <span class="font-label text-title-lg font-medium">Hypotheses</span>
+              </span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface/90" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="../my-library/MyLibrary.html" class="flex items-center gap-3.5 pl-9 pr-5 py-2.5 text-on-surface/80 hover:text-on-surface hover:bg-surface-glass/45 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_library</span>
+              <span class="font-label text-title-lg font-normal">My Library</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="mt-auto pb-12 pl-24 pr-5">
+          <a href="../settings/Settings.html" class="inline-flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface/85 hover:text-on-surface hover:bg-surface-glass/55 backdrop-blur-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span class="font-label text-title-lg font-normal">Settings</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 relative min-h-screen overflow-x-hidden">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBoW1Z1rl7lAfc2UieOyGi6ClQ_LDu9heCoO5175m72xilSGQAhQHox5Rcd1-xehTiXRueO_VbefDKKj5y7stkbuTyHdr2spYLmgA5IVHWAx8dc0cXz5K4YL0AsQ2a2DbPPQUSwKevtebqkKwtZ5W-BvtLd5QdSnK9fJEV7AJTfg_U4L5ZGsPVhrDa2jpH48vF7wTYQ0jPxPiz9nYnNACCrttGlN_KqPPR0NyxiT4JK9y0RX6EIN8REbizZWw" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-right-top pointer-events-none" data-stitch-original-src="465946b691c2e37f===../../images/ref_earth_space_bg.jpg">
+      <div class="absolute inset-0 bg-gradient-to-b from-surface/20 via-surface/40 to-surface/75 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-surface/90 via-surface/60 to-transparent pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 py-8 flex flex-col gap-6">
+        <header class="flex items-start justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <button type="button" aria-label="Open navigation" class="lg:hidden mt-1 inline-flex items-center justify-center w-10 h-10 rounded-lg border border-outline bg-surface-glass/80 text-on-surface">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div>
+              <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface">Hypotheses</h1>
+              <p class="font-body text-body-md text-on-surface-muted mt-1">
+                Falsifiable scientific proposals synthesized from cross-paper contradictions and open gaps.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline bg-surface-glass/75 backdrop-blur-md text-on-surface-muted hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+            </button>
+            <a href="../settings/Settings.html" aria-label="Researcher profile" class="block rounded-full border border-secondary/60 p-0.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB82hGjDTtoEvIyb-eLZ__QjncXsWs3gjcvh0DXBeJwLn9FqXohbnWAimMEeskZagIm5YpanjtgFoAwoAdIjL31eVipNUTVhIKr0U4-HXsfYudeefM0empMdwM8kyOd2LqBVwChfclz-cZ1n0eVKP8fIDQ69SKQdEZIJT7Bi_1S7889nuWczXpC6H_6pP3z5jtzyHyVZMJWcSSvvUqDGZYQNpp7MPM90WYE9SmYNgs2e2wPnW_tXkY_u8MFIRATKFM" alt="Dr. Elena Vance" class="w-9 h-9 rounded-full object-cover" data-stitch-original-src="7b09772dd1c1c076===../../images/user_avatar_researcher.jpg">
+            </a>
+          </div>
+        </header>
+
+        <!-- Epistemic Disclaimer Banner -->
+        <div class="rounded-xl border border-secondary/45 bg-deep-violet/45 backdrop-blur-md px-5 py-4 flex items-start gap-3">
+          <span class="material-symbols-outlined text-[20px] text-secondary mt-0.5 shrink-0" aria-hidden="true">warning</span>
+          <p class="font-body text-body-sm text-on-surface">
+            <strong class="text-secondary font-medium">Unverified Research Proposals:</strong> AI-generated hypotheses below are speculative theoretical candidates designed to guide empirical testing—they are not established scientific discoveries.
+          </p>
+        </div>
+
+        <!-- Hypothesis Cards -->
+        <div class="flex flex-col gap-6">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl border border-outline bg-surface-glass/75 backdrop-blur-md p-6 flex flex-col gap-5">
+            <header class="flex flex-wrap items-start justify-between gap-4 border-b border-outline/70 pb-4">
+              <div>
+                <div class="flex items-center gap-2.5 mb-2">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 rounded-full bg-secondary/15 border border-secondary/40 px-3 py-1 text-secondary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Unverified Proposal · H-01</span>
+                  </span>
+                  <span class="font-label text-label-md text-primary">World Modeling &amp; Search</span>
+                </div>
+                <h2 class="font-headline text-headline-lg text-on-surface">Latent World-State Verification Doubles Compositional Generalization Under Compute Parity</h2>
+              </div>
+              <button type="button" class="rounded-full border border-outline bg-surface-secondary/80 px-4 py-2 font-label text-label-md text-on-surface hover:border-primary/60 transition-colors">Save to Library</button>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="rounded-lg border border-outline/70 bg-surface-secondary/65 p-4">
+                <h3 class="font-label text-label-md text-primary mb-1.5">Scientific Reasoning</h3>
+                <p class="font-body text-body-sm text-on-surface-muted">Autoregressive token search fails when intermediate steps violate physical invariants. Scoring candidate plans inside a JEPA latent dynamics model prunes impossible trajectories early.</p>
+              </div>
+              <div class="rounded-lg border border-outline/70 bg-surface-secondary/65 p-4">
+                <h3 class="font-label text-label-md text-on-surface mb-1.5">Supporting Research</h3>
+                <p class="font-body text-body-sm text-on-surface-muted">LeCun (2024) demonstrates 3.2x occlusion accuracy in latent space; Chollet et al. (2025) show search-guided priors triple ARC-AGI-2 scores.</p>
+              </div>
+              <div class="rounded-lg border border-outline/70 bg-surface-secondary/65 p-4">
+                <h3 class="font-label text-label-md text-error mb-1.5">Contradictory Evidence</h3>
+                <p class="font-body text-body-sm text-on-surface-muted">Purely continuous latent predictors struggle to represent crisp discrete algebraic constraints without a symbolic verifier.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+              <div class="rounded-lg border border-primary/30 bg-deep-violet/35 p-4">
+                <h3 class="font-label text-label-md text-secondary mb-1">Suggested Experiment</h3>
+                <p class="font-body text-body-sm text-on-surface">Evaluate a 7B policy paired with a 1.2B latent transition verifier on IntPhys + ARC-AGI-2 under matched FLOPs against an 8.2B chain-of-thought baseline.</p>
+              </div>
+              <div class="rounded-lg border border-outline/70 bg-surface-secondary/50 p-4">
+                <h3 class="font-label text-label-md text-on-surface-muted mb-1">Potential Limitations</h3>
+                <p class="font-body text-body-sm text-on-surface-muted">Latent state collapse if the verifier is trained without sufficient negative counterfactual trajectories.</p>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl border border-outline bg-surface-glass/75 backdrop-blur-md p-6 flex flex-col gap-5">
+            <header class="flex flex-wrap items-start justify-between gap-4 border-b border-outline/70 pb-4">
+              <div>
+                <div class="flex items-center gap-2.5 mb-2">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 rounded-full bg-secondary/15 border border-secondary/40 px-3 py-1 text-secondary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Unverified Proposal · H-02</span>
+                  </span>
+                  <span class="font-label text-label-md text-primary">Continual Memory</span>
+                </div>
+                <h2 class="font-headline text-headline-lg text-on-surface">Offline Replay Distillation Prevents Catastrophic Forgetting Across 1,000 Task Shifts</h2>
+              </div>
+              <button type="button" class="rounded-full border border-outline bg-surface-secondary/80 px-4 py-2 font-label text-label-md text-on-surface hover:border-primary/60 transition-colors">Save to Library</button>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="rounded-lg border border-outline/70 bg-surface-secondary/65 p-4">
+                <h3 class="font-label text-label-md text-primary mb-1.5">Scientific Reasoning</h3>
+                <p class="font-body text-body-sm text-on-surface-muted">Separating fast episodic storage from periodic slow weight consolidation mirrors hippocampal-neocortical transfer and preserves prior skills.</p>
+              </div>
+              <div class="rounded-lg border border-outline/70 bg-surface-secondary/65 p-4">
+                <h3 class="font-label text-label-md text-on-surface mb-1.5">Supporting Research</h3>
+                <p class="font-body text-body-sm text-on-surface-muted">Packer et al. (2025) on MemGPT hierarchies and Kirkpatrick et al. (2024) on elastic weight consolidation.</p>
+              </div>
+              <div class="rounded-lg border border-outline/70 bg-surface-secondary/65 p-4">
+                <h3 class="font-label text-label-md text-error mb-1.5">Contradictory Evidence</h3>
+                <p class="font-body text-body-sm text-on-surface-muted">Low-rank adapters still exhibit subtle representation drift on safety-critical refusal boundaries after 200+ updates.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+              <div class="rounded-lg border border-primary/30 bg-deep-violet/35 p-4">
+                <h3 class="font-label text-label-md text-secondary mb-1">Suggested Experiment</h3>
+                <p class="font-body text-body-sm text-on-surface">Run a 1,000-episode sequential tool-use benchmark comparing RAG-only memory against nightly synthetic-replay LoRA consolidation.</p>
+              </div>
+              <div class="rounded-lg border border-outline/70 bg-surface-secondary/50 p-4">
+                <h3 class="font-label text-label-md text-on-surface-muted mb-1">Potential Limitations</h3>
+                <p class="font-body text-body-sm text-on-surface-muted">Synthetic replay may amplify early miscalibrated biases if not anchored to verified ground-truth episodes.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
